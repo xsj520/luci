@@ -255,6 +255,7 @@ function isEnumeratedEthernetPort(dev)
 		return false;
 
 	const name = dev.getName();
+	if (name === "eth0") return false;
 	const type = dev.getType();
 
 	return isString(name) && /^eth\d+$/.test(name) &&
